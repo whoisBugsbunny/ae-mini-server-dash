@@ -227,6 +227,75 @@
             font-size: 1.02rem;
         }
 
+        /* Low battery (20% or less): a red glow around the screen edges, over the whole page.
+           Charging = steady glow; not charging = pulsing glow plus the banner at the top. */
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            pointer-events: none;  /* never blocks taps */
+            opacity: 0;
+            transition: opacity .6s ease;
+            background:
+                radial-gradient(ellipse at center, transparent 50%, color-mix(in srgb, var(--bad) 26%, transparent) 100%),
+                color-mix(in srgb, var(--bad) 4%, transparent);
+        }
+
+        body.bat-low-charging::after {
+            opacity: .75;
+        }
+
+        body.bat-low-draining::after {
+            opacity: 1;
+            animation: bat-pulse 2.4s ease-in-out infinite;
+        }
+
+        @keyframes bat-pulse {
+            0%, 100% { opacity: .3; }
+            50% { opacity: 1; }
+        }
+
+        .bat-banner {
+            position: sticky;
+            top: 10px;
+            z-index: 51;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            margin: 0 0 16px;
+            padding: 9px 14px;
+            border: 1px solid color-mix(in srgb, var(--bad) 60%, transparent);
+            border-radius: 8px;
+            background: color-mix(in srgb, var(--bad) 18%, var(--card));
+            color: var(--text);
+            font: inherit;
+            font-size: .86rem;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, .35);
+        }
+
+        .bat-banner[hidden] {
+            display: none;
+        }
+
+        .bat-banner svg {
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
+            color: var(--bad);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            body.bat-low-draining::after {
+                animation: none;
+            }
+        }
+
         /* Small warning badge in a card's label row, pushed to the right. */
         .card-alert {
             margin-left: auto;
@@ -2052,6 +2121,7 @@
 
 <body>
     <div class="wrap">
+        <button type="button" class="bat-banner" id="bat-banner" hidden title="Show the battery graph"><i data-lucide="battery-warning"></i><span id="bat-banner-text"></span></button>
         <header>
             <div class="brand">
                 <button class="icon" type="button" id="phone-open" title="Show phone details" aria-haspopup="dialog"><img src="assets/redmi-6-pro.png" alt="Phone details" width="56" height="56"></button>
@@ -2588,12 +2658,31 @@
                 line("CPU", c), line("Battery", r.battery_c), line("Board", r.board_c)].filter(Boolean).join("\n");
         }
 
+        // Whole-page low-battery warning (20% or less): steady red edge glow while charging; pulsing glow,
+        // a banner and a "⚠" tab title when it isn't charging (the server phone will switch off soon).
+        const PAGE_TITLE = document.title;
+        function setLowBattery(b) {
+            const low = !!b && !b.error && b.percentage != null && b.percentage <= 20;
+            const charging = low && (b.status === "CHARGING" || b.status === "FULL");
+            document.body.classList.toggle("bat-low-charging", low && charging);
+            document.body.classList.toggle("bat-low-draining", low && !charging);
+            $("bat-banner").hidden = !low || charging;
+            if (low && !charging) {
+                $("bat-banner-text").textContent = `Battery ${b.percentage}% and NOT charging: ` +
+                    (b.plugged === "UNPLUGGED" ? "plug the phone in or the server will switch off" :
+                        "it's plugged in but not charging; check the cable and charger");
+            }
+            document.title = low ? `⚠ ${b.percentage}% battery · ${PAGE_TITLE}` : PAGE_TITLE;
+        }
+        $("bat-banner").addEventListener("click", () => openMetric("bat"));
+
         // Battery from Termux:API. A server phone should stay plugged in, so "unplugged" is a warning,
         // as are heat (swelling risk) and any health other than GOOD.
         function renderBattery(b) {
             const pct = $("bat-pct"),
                 state = $("bat-state"),
                 health = $("bat-health");
+            setLowBattery(b);
             if (!b || b.error) {
                 pct.textContent = "–";
                 state.textContent = b ? b.error : "Waiting for the first reading…";
