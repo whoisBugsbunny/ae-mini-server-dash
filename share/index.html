@@ -16,10 +16,12 @@
             --bg: #101110;
             --card: #191b19;
             --inset: #131513;
+            --raised: #20231f;
             --text: #f1f0e9;
             --sub: #92968f;
             --border: #2b2e2a;
             --accent: #c6ef63;
+            --on-accent: #182005;
             --good: #83d6a0;
             --bad: #ff8175;
             --warn: #f2bf63;
@@ -47,12 +49,13 @@
         }
 
         .wrap {
-            max-width: 1040px;
+            max-width: 1200px;
             margin: 0 auto;
             padding: 24px 22px 42px;
         }
 
-        .icon {
+        .icon,
+        svg.lucide {
             width: 16px;
             height: 16px;
             flex: 0 0 auto;
@@ -62,9 +65,16 @@
             color: var(--accent);
         }
 
-        button {
+        button,
+        input {
             font: inherit;
             color: inherit;
+        }
+
+        mark {
+            background: color-mix(in srgb, var(--accent) 30%, transparent);
+            color: inherit;
+            border-radius: 2px;
         }
 
         header {
@@ -74,7 +84,7 @@
             gap: 14px;
             padding-bottom: 18px;
             border-bottom: 1px solid var(--border);
-            margin-bottom: 22px;
+            margin-bottom: 18px;
         }
 
         .back {
@@ -128,7 +138,7 @@
         .btn.primary {
             background: var(--accent);
             border-color: var(--accent);
-            color: #182005;
+            color: var(--on-accent);
         }
 
         .btn.primary:hover,
@@ -140,6 +150,16 @@
             opacity: .45;
             cursor: default;
             filter: none;
+            border-color: var(--border);
+        }
+
+        .btn.primary:disabled {
+            border-color: var(--accent);
+        }
+
+        .btn.sm {
+            padding: 6px 10px;
+            font-size: .8rem;
         }
 
         .btn.ghost {
@@ -178,7 +198,7 @@
             letter-spacing: .08em;
             color: var(--sub);
             font-weight: 600;
-            margin: 28px 0 12px;
+            margin: 24px 0 10px;
         }
 
         h2 .count {
@@ -188,22 +208,148 @@
             font-weight: 500;
         }
 
-        h2 .icon {
+        h2 svg {
             width: 15px;
             height: 15px;
         }
 
-        .send {
-            display: grid;
-            grid-template-columns: 1.25fr 1fr;
-            gap: 14px;
+        .btn > svg {
+            width: 16px;
+            height: 16px;
         }
 
-        /* ---- file drop ---- */
-        .drop {
+        h2 .right {
+            margin-left: auto;
+            text-transform: none;
+            letter-spacing: 0;
+            font-weight: 400;
+        }
+
+        /* ---- page layout: tabs + devices on the right ---- */
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 270px;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .toolbar {
             display: flex;
-            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .tabs {
+            display: inline-flex;
+            padding: 3px;
+            gap: 3px;
+            border-radius: 8px;
+            background: var(--inset);
+            border: 1px solid var(--border);
+        }
+
+        .tabs button {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 14px;
+            border: 0;
+            border-radius: 6px;
+            background: none;
+            color: var(--sub);
+            font-weight: 600;
+            font-size: .86rem;
+            cursor: pointer;
+        }
+
+        .tabs button:hover {
+            color: var(--text);
+        }
+
+        .tabs button[aria-selected="true"] {
+            background: var(--raised);
+            color: var(--text);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, .25);
+        }
+
+        .tabs button[aria-selected="true"] .icon {
+            color: var(--accent);
+        }
+
+        .tabs .n {
+            min-width: 20px;
+            padding: 0 6px;
+            border-radius: 99px;
+            background: var(--track);
+            color: var(--text);
+            font-size: .72rem;
+            font-variant-numeric: tabular-nums;
+            text-align: center;
+        }
+
+        .search {
+            display: block;
+            flex: 1;
+            position: relative;
+            max-width: 420px;
+            margin-left: auto;
+        }
+
+        .search > svg {
+            position: absolute;
+            left: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--sub);
+            pointer-events: none;
+        }
+
+        .search input {
+            width: 100%;
+            padding: 8px 34px 8px 34px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--inset);
+            color: var(--text);
+            font-size: .86rem;
+        }
+
+        .search input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .search input::-webkit-search-cancel-button {
+            display: none;
+        }
+
+        .search kbd,
+        .search .clear {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .search kbd {
+            padding: 0 6px;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            color: var(--sub);
+            font: .72rem/1.5 "Segoe UI", sans-serif;
+        }
+
+        .search .clear {
+            padding: 3px;
+        }
+
+        /* ---- send files ---- */
+        .drop {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
             gap: 14px;
+            align-items: stretch;
         }
 
         .zone {
@@ -211,9 +357,9 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 8px;
-            min-height: 150px;
-            padding: 18px;
+            gap: 6px;
+            min-height: 132px;
+            padding: 16px;
             border: 1.5px dashed #41463e;
             border-radius: 8px;
             background: var(--inset);
@@ -230,24 +376,35 @@
             outline: none;
         }
 
-        .zone .big {
-            width: 30px;
-            height: 30px;
+        .zone svg.big {
+            width: 28px;
+            height: 28px;
             color: var(--accent);
         }
 
         .zone b {
-            font-size: .98rem;
+            font-size: .96rem;
         }
 
         .zone span {
             color: var(--sub);
-            font-size: .8rem;
+            font-size: .78rem;
+        }
+
+        .dest-wrap {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .label-row {
+            color: var(--sub);
+            font-size: .76rem;
         }
 
         .dest {
             display: grid;
-            grid-template-columns: 1fr 1fr;
             gap: 8px;
         }
 
@@ -261,6 +418,10 @@
             background: var(--inset);
             text-align: left;
             cursor: pointer;
+        }
+
+        .dest button > span {
+            flex: 1;
         }
 
         .dest button[aria-checked="true"] {
@@ -291,6 +452,7 @@
         }
 
         .space {
+            display: block;
             height: 3px;
             border-radius: 99px;
             background: var(--track);
@@ -298,73 +460,91 @@
             margin-top: 5px;
         }
 
-        .space div {
+        .space i {
+            display: block;
             height: 100%;
             background: var(--sub);
         }
 
-        .label-row {
-            color: var(--sub);
-            font-size: .76rem;
-            margin-bottom: -6px;
+        /* ---- uploading (its own section above the shared files) ---- */
+        .uploading {
+            display: grid;
+            grid-template-rows: 1fr;
+            transition: grid-template-rows .35s ease, opacity .35s ease;
         }
 
-        /* ---- upload queue ---- */
-        .queue {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
+        .uploading.gone {
+            grid-template-rows: 0fr;
+            opacity: 0;
         }
 
-        .queue:empty {
-            display: none;
+        .uploading > div {
+            overflow: hidden;
         }
 
         .up {
             display: grid;
-            grid-template-columns: 1fr auto;
-            gap: 2px 10px;
+            grid-template-columns: 44px minmax(0, 1fr) auto;
+            gap: 0 12px;
             align-items: center;
-            padding: 9px 11px;
-            border-radius: 6px;
-            background: var(--inset);
-            border: 1px solid var(--border);
+            padding: 10px 4px;
+            border-top: 1px solid var(--border);
+            transition: opacity .35s ease, transform .35s ease, margin .35s ease, padding .35s ease, max-height .35s ease;
+            max-height: 90px;
+        }
+
+        .up:first-child {
+            border-top: 0;
+        }
+
+        .up.leaving {
+            opacity: 0;
+            transform: translateY(14px);
+            max-height: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+            overflow: hidden;
         }
 
         .up .n {
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
-            font-size: .84rem;
+            font-size: .88rem;
+            font-weight: 600;
         }
 
         .up .m {
             color: var(--sub);
-            font-size: .74rem;
+            font-size: .76rem;
             font-variant-numeric: tabular-nums;
         }
 
-        .up .bar {
-            grid-column: 1 / -1;
+        .bar {
             height: 4px;
             border-radius: 99px;
             background: var(--track);
             overflow: hidden;
-            margin-top: 5px;
+            margin-top: 6px;
         }
 
-        .up .bar div {
+        .bar i {
+            display: block;
             height: 100%;
             width: 0;
             background: var(--accent);
             transition: width .2s;
         }
 
-        .up.done .bar div {
+        .up.done .bar i {
             background: var(--good);
         }
 
-        .up.failed .bar div {
+        .up.done .m {
+            color: var(--good);
+        }
+
+        .up.failed .bar i {
             background: var(--bad);
             width: 100% !important;
         }
@@ -373,49 +553,49 @@
             color: var(--bad);
         }
 
-        .up .x {
-            grid-row: 1 / 3;
-            grid-column: 2;
+        .spin {
+            animation: spin 1s linear infinite;
         }
 
-        /* ---- text ---- */
-        .text {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        textarea {
-            flex: 1;
-            min-height: 150px;
-            resize: vertical;
-            width: 100%;
-            padding: 11px 12px;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            background: var(--inset);
-            color: var(--text);
-            font: .9rem/1.45 "Segoe UI", "Trebuchet MS", sans-serif;
-        }
-
-        textarea:focus {
-            outline: none;
-            border-color: var(--accent);
-        }
-
-        .text-foot {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            color: var(--sub);
-            font-size: .74rem;
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
         }
 
         /* ---- lists ---- */
         .list {
             display: flex;
             flex-direction: column;
+            padding-top: 6px;
+            padding-bottom: 6px;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .filters button {
+            padding: 4px 11px;
+            border-radius: 99px;
+            border: 1px solid var(--border);
+            background: none;
+            color: var(--sub);
+            font-size: .78rem;
+            cursor: pointer;
+        }
+
+        .filters button:hover {
+            color: var(--text);
+        }
+
+        .filters button[aria-pressed="true"] {
+            color: var(--text);
+            border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+            background: color-mix(in srgb, var(--accent) 10%, transparent);
         }
 
         .row {
@@ -428,6 +608,27 @@
 
         .row:first-child {
             border-top: 0;
+        }
+
+        .row.arrived {
+            animation: arrive 2.4s ease;
+        }
+
+        @keyframes arrive {
+            0% {
+                background: color-mix(in srgb, var(--accent) 18%, transparent);
+                transform: translateY(-8px);
+                opacity: .4;
+            }
+
+            15% {
+                transform: none;
+                opacity: 1;
+            }
+
+            100% {
+                background: transparent;
+            }
         }
 
         .thumb {
@@ -455,10 +656,6 @@
             object-fit: cover;
         }
 
-        button.thumb {
-            cursor: zoom-in;
-        }
-
         .row .info {
             flex: 1;
             min-width: 0;
@@ -469,17 +666,11 @@
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
-            color: var(--text);
-            text-decoration: none;
             font-weight: 600;
             font-size: .88rem;
         }
 
-        .row a.name:hover {
-            color: var(--accent);
-        }
-
-        .row .meta {
+        .meta {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
@@ -505,8 +696,17 @@
             font-weight: 600;
         }
 
+        .tag.bak {
+            color: var(--good);
+        }
+
+        .tag.nobak {
+            opacity: .75;
+        }
+
         .acts {
             display: flex;
+            align-items: center;
             gap: 4px;
         }
 
@@ -517,22 +717,413 @@
             font-size: .86rem;
         }
 
-        .note .body {
+        /* ---- chat ---- */
+        .chat {
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .chat-log {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 16px;
+            min-height: 260px;
+            height: min(60vh, 620px);
+            overflow-y: auto;
+        }
+
+        .day {
+            align-self: center;
+            color: var(--sub);
+            font-size: .72rem;
+            padding: 2px 10px;
+            border-radius: 99px;
+            background: var(--inset);
+            border: 1px solid var(--border);
+            margin: 6px 0 2px;
+        }
+
+        .msg {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            max-width: min(78%, 560px);
+        }
+
+        .msg.mine {
+            align-self: flex-end;
+            align-items: flex-end;
+        }
+
+        .msg .who {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--sub);
+            font-size: .72rem;
+            margin: 0 4px 3px;
+        }
+
+        .msg .who .icon {
+            width: 12px;
+            height: 12px;
+        }
+
+        .bubble-row {
+            display: flex;
+            align-items: flex-end;
+            gap: 4px;
+        }
+
+        .msg.mine .bubble-row {
+            flex-direction: row-reverse;
+        }
+
+        .bubble {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 9px 12px;
+            border-radius: 12px 12px 12px 4px;
+            background: var(--raised);
+            border: 1px solid var(--border);
+            min-width: 0;
+        }
+
+        .msg.mine .bubble {
+            border-radius: 12px 12px 4px 12px;
+            background: color-mix(in srgb, var(--accent) 12%, var(--card));
+            border-color: color-mix(in srgb, var(--accent) 25%, var(--border));
+        }
+
+        .bubble .body {
             white-space: pre-wrap;
             word-break: break-word;
             font-size: .9rem;
-            max-height: 9.5em;
+            max-height: 16em;
             overflow: auto;
         }
 
-        .note {
-            align-items: flex-start;
+        .msg-acts {
+            display: flex;
+            opacity: 0;
+            transition: opacity .15s;
         }
 
-        .note .thumb {
-            width: 36px;
-            height: 36px;
-            flex-basis: 36px;
+        .msg:hover .msg-acts,
+        .msg:focus-within .msg-acts {
+            opacity: 1;
+        }
+
+        .msg-acts .btn {
+            padding: 5px;
+        }
+
+        .msg-acts .icon {
+            width: 14px;
+            height: 14px;
+        }
+
+        .att-imgs {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+            gap: 6px;
+            min-width: min(240px, 60vw);
+        }
+
+        .att-img {
+            position: relative;
+            aspect-ratio: 1;
+            padding: 0;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--inset);
+            overflow: hidden;
+            cursor: zoom-in;
+        }
+
+        .att-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .att-file {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 8px 7px 10px;
+            border-radius: 8px;
+            background: var(--inset);
+            border: 1px solid var(--border);
+            min-width: min(260px, 60vw);
+        }
+
+        .att-file .info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .att-file .name {
+            display: block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-size: .84rem;
+            font-weight: 600;
+        }
+
+        .att-file.gone .name {
+            text-decoration: line-through;
+            color: var(--sub);
+        }
+
+        .composer {
+            border-top: 1px solid var(--border);
+            padding: 12px;
+            background: var(--inset);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .chips:empty {
+            display: none;
+        }
+
+        .chip {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            max-width: 260px;
+            padding: 5px 4px 5px 8px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            font-size: .78rem;
+            overflow: hidden;
+        }
+
+        .chip .icon {
+            width: 14px;
+            height: 14px;
+            color: var(--sub);
+        }
+
+        .chip .nm {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .chip .pct {
+            color: var(--sub);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .chip .btn {
+            padding: 2px;
+        }
+
+        .chip .prog {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width .2s;
+        }
+
+        .chip.failed {
+            border-color: color-mix(in srgb, var(--bad) 50%, transparent);
+            color: var(--bad);
+        }
+
+        .compose-row {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+        }
+
+        textarea {
+            flex: 1;
+            min-height: 42px;
+            max-height: 180px;
+            overflow-y: hidden;
+            resize: none;
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+            font: .9rem/1.45 "Segoe UI", "Trebuchet MS", sans-serif;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .compose-row .btn {
+            height: 42px;
+        }
+
+        .compose-foot {
+            display: flex;
+            justify-content: space-between;
+            color: var(--sub);
+            font-size: .72rem;
+        }
+
+        /* ---- devices ---- */
+        aside .card {
+            padding: 6px 12px;
+        }
+
+        aside h2 {
+            margin-top: 0;
+        }
+
+        .dev {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .dev:first-child {
+            border-top: 0;
+        }
+
+        .dev-ic {
+            position: relative;
+            display: grid;
+            place-items: center;
+            width: 34px;
+            height: 34px;
+            flex: 0 0 34px;
+            border-radius: 8px;
+            background: var(--inset);
+            border: 1px solid var(--border);
+            color: var(--sub);
+        }
+
+        .dev-ic .dot {
+            position: absolute;
+            right: -3px;
+            bottom: -3px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--track);
+            border: 2px solid var(--card);
+        }
+
+        .dev.on .dev-ic .dot {
+            background: var(--good);
+        }
+
+        .dev.warn .dev-ic .dot {
+            background: var(--bad);
+        }
+
+        .dev .info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .dev .top {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .dev .nm {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-weight: 600;
+            font-size: .86rem;
+        }
+
+        .dev .sub {
+            color: var(--sub);
+            font-size: .74rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .dev .edit {
+            padding: 3px;
+            opacity: 0;
+        }
+
+        .dev:hover .edit,
+        .dev .edit:focus-visible {
+            opacity: 1;
+        }
+
+        .dev .edit .icon {
+            width: 13px;
+            height: 13px;
+        }
+
+        .dev input {
+            width: 100%;
+            padding: 3px 7px;
+            border-radius: 5px;
+            border: 1px solid var(--accent);
+            background: var(--inset);
+            font-size: .84rem;
+        }
+
+        .role {
+            flex: 0 0 auto;
+            padding: 0 6px;
+            border-radius: 4px;
+            font-size: .66rem;
+            font-weight: 700;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            line-height: 1.6;
+            border: 1px solid var(--border);
+            color: var(--sub);
+        }
+
+        .role.fs {
+            color: var(--accent);
+            border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+        }
+
+        .role.bak {
+            color: var(--good);
+            border-color: color-mix(in srgb, var(--good) 45%, transparent);
+        }
+
+        .role.you {
+            color: var(--text);
+            background: var(--track);
+        }
+
+        .dev-note {
+            color: var(--sub);
+            font-size: .72rem;
+            line-height: 1.5;
+            padding: 8px 0 6px;
+            border-top: 1px solid var(--border);
         }
 
         .foot {
@@ -581,7 +1172,7 @@
             font-size: .84rem;
         }
 
-        /* ---- dialogs: QR + image view ---- */
+        /* ---- dialogs: QR, viewer, file picker ---- */
         dialog {
             border: 1px solid var(--border);
             border-radius: 10px;
@@ -644,24 +1235,94 @@
             margin: 8px 0 0;
         }
 
+        #view-dialog {
+            min-width: min(420px, calc(100vw - 32px));
+        }
+
         .view-body {
             display: grid;
             place-items: center;
             background: #000;
+            min-height: 120px;
         }
 
-        .view-body img {
+        .view-body img,
+        .view-body video {
             display: block;
             max-width: calc(100vw - 34px);
-            max-height: calc(100dvh - 120px);
+            max-height: calc(100dvh - 140px);
+        }
+
+        .view-body audio {
+            width: min(480px, calc(100vw - 60px));
+            margin: 30px 16px;
+        }
+
+        .view-body pre {
+            margin: 0;
+            width: min(820px, calc(100vw - 34px));
+            max-height: calc(100dvh - 140px);
+            overflow: auto;
+            padding: 14px 16px;
+            background: var(--inset);
+            color: var(--text);
+            font: .8rem/1.5 Consolas, "Cascadia Mono", monospace;
+            white-space: pre-wrap;
+            word-break: break-word;
         }
 
         .view-foot {
             display: flex;
-            justify-content: flex-end;
+            align-items: center;
             gap: 8px;
             padding: 10px 12px;
             border-top: 1px solid var(--border);
+        }
+
+        .view-foot .meta {
+            flex: 1;
+        }
+
+        #pick-dialog {
+            width: min(560px, calc(100vw - 32px));
+        }
+
+        .pick-body {
+            padding: 12px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .pick-list {
+            max-height: min(52dvh, 440px);
+            overflow: auto;
+            margin: 0 -6px;
+        }
+
+        .pick-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 6px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .pick-row:hover {
+            background: var(--inset);
+        }
+
+        .pick-row input {
+            accent-color: var(--accent);
+            width: 16px;
+            height: 16px;
+        }
+
+        .pick-row .thumb {
+            width: 36px;
+            height: 36px;
+            flex-basis: 36px;
         }
 
         /* ---- embedded in the Redmi 4 dashboard: its warm light/dark palette, no page chrome ---- */
@@ -670,10 +1331,12 @@
             --bg: #f4f1ea;
             --card: #fffdf8;
             --inset: #f4f1ea;
+            --raised: #fbf8f1;
             --text: #1d1b18;
             --sub: #77716a;
             --border: #e4dfd4;
             --accent: #d9622b;
+            --on-accent: #fff;
             --good: #2f8f5b;
             --bad: #c8352e;
             --warn: #c98a12;
@@ -686,6 +1349,7 @@
                 --bg: #151412;
                 --card: #1e1c19;
                 --inset: #151412;
+                --raised: #252320;
                 --text: #f1ece3;
                 --sub: #9a9389;
                 --border: #2e2b26;
@@ -726,34 +1390,84 @@
             border-color: color-mix(in srgb, var(--sub) 45%, transparent);
         }
 
-        html.embed .btn.primary {
-            color: #fff;
-        }
-
         html.embed .toast {
             background: var(--card);
             box-shadow: 0 6px 20px rgba(0, 0, 0, .18);
         }
 
-        html.embed h2 {
-            margin-top: 22px;
+        @media (max-width: 920px) {
+            .layout {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            /* devices become a strip above the tabs */
+            aside {
+                order: -1;
+            }
+
+            aside h2 {
+                margin-bottom: 8px;
+            }
+
+            aside .card {
+                display: flex;
+                gap: 8px;
+                overflow-x: auto;
+                padding: 8px;
+                scrollbar-width: thin;
+            }
+
+            .dev {
+                flex: 0 0 auto;
+                max-width: 230px;
+                padding: 6px 10px 6px 6px;
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                background: var(--inset);
+            }
+
+            .dev:first-child {
+                border-top: 1px solid var(--border);
+            }
+
+            .dev .edit {
+                opacity: 1;
+            }
+
+            .dev-note {
+                display: none;
+            }
         }
 
-        @media (max-width: 760px) {
+        @media (max-width: 680px) {
             .wrap {
                 padding: 16px 14px 36px;
             }
 
-            .send {
+            .drop {
                 grid-template-columns: 1fr;
             }
 
-            .zone {
-                min-height: 120px;
+            .dest {
+                grid-template-columns: 1fr 1fr;
             }
 
-            textarea {
-                min-height: 96px;
+            .zone {
+                min-height: 104px;
+            }
+
+            .toolbar {
+                flex-wrap: wrap;
+            }
+
+            .search {
+                max-width: none;
+                flex-basis: 100%;
+                order: 2;
+            }
+
+            .search kbd {
+                display: none;
             }
 
             #qr-open span {
@@ -762,6 +1476,18 @@
 
             .row .acts .btn:not(.danger-armed) span {
                 display: none;
+            }
+
+            .msg {
+                max-width: 92%;
+            }
+
+            .msg-acts {
+                opacity: 1;
+            }
+
+            .chat-log {
+                height: 58vh;
             }
         }
     </style>
@@ -773,61 +1499,108 @@
             <div>
                 <a class="back" href="../"><i data-lucide="arrow-left"></i>Dashboard</a>
                 <h1>Share</h1>
-                <div class="lede">Files and text between your devices on the hotspot, kept on the Redmi 6 Pro. Nothing goes over the internet.</div>
+                <div class="lede">Files and chat between your devices on the hotspot, kept on the Redmi 6 Pro. Nothing goes over the internet.</div>
             </div>
             <button class="btn" type="button" id="qr-open" title="Open this page on another device"><i data-lucide="qr-code"></i><span>Open on phone</span></button>
         </header>
 
         <div class="offline" id="offline" hidden><i data-lucide="triangle-alert"></i><span>Can't reach the Redmi 6 Pro. Is this device on the hotspot?</span></div>
 
-        <div class="send">
-            <div class="card drop">
-                <div class="zone" id="zone" role="button" tabindex="0" aria-label="Choose files to send">
-                    <i data-lucide="upload" class="big"></i>
-                    <b>Drop files here or tap to choose</b>
-                    <span>Photos, videos, documents, APKs: any file, several at once</span>
+        <div class="layout">
+            <main>
+                <div class="toolbar">
+                    <div class="tabs" role="tablist" aria-label="Files or chat">
+                        <button type="button" role="tab" id="tab-files" aria-controls="panel-files" aria-selected="true"><i data-lucide="folder-up"></i>Files <span class="n" id="files-count">0</span></button>
+                        <button type="button" role="tab" id="tab-chat" aria-controls="panel-chat" aria-selected="false"><i data-lucide="messages-square"></i>Chat <span class="n" id="notes-count">0</span></button>
+                    </div>
+                    <label class="search">
+                        <i data-lucide="search"></i>
+                        <input type="search" id="q" placeholder="Search files and chat" aria-label="Search files and chat" autocomplete="off">
+                        <kbd id="q-kbd">/</kbd>
+                        <button class="btn ghost clear" type="button" id="q-clear" aria-label="Clear search" hidden><i data-lucide="x"></i></button>
+                    </label>
                 </div>
-                <input type="file" id="pick" multiple hidden>
-                <div class="label-row">Save on the Redmi 6 Pro's</div>
-                <div class="dest" id="dest" role="radiogroup" aria-label="Where to save">
-                    <button type="button" role="radio" data-drive="phone" aria-checked="true">
-                        <i data-lucide="hard-drive"></i>
-                        <span><span class="t">Phone storage</span><span class="s" data-space>–</span>
-                            <span class="space"><div></div></span></span>
-                    </button>
-                    <button type="button" role="radio" data-drive="card" aria-checked="false">
-                        <i data-lucide="sd-card"></i>
-                        <span><span class="t">Memory card</span><span class="s" data-space>–</span>
-                            <span class="space"><div></div></span></span>
-                    </button>
+
+                <!-- ============ FILES ============ -->
+                <section id="panel-files" role="tabpanel" aria-labelledby="tab-files">
+                    <div class="card drop">
+                        <div class="zone" id="zone" role="button" tabindex="0" aria-label="Choose files to send">
+                            <i data-lucide="upload" class="big"></i>
+                            <b>Drop files here or tap to choose</b>
+                            <span>Photos, videos, documents, APKs: any file, several at once. Pasting a screenshot works too.</span>
+                        </div>
+                        <input type="file" id="pick" multiple hidden>
+                        <div class="dest-wrap">
+                            <div class="label-row">Save on the Redmi 6 Pro's</div>
+                            <div class="dest" id="dest" role="radiogroup" aria-label="Where to save">
+                                <button type="button" role="radio" data-drive="phone" aria-checked="true">
+                                    <i data-lucide="hard-drive"></i>
+                                    <span><span class="t">Phone storage</span><span class="s" data-space>–</span>
+                                        <span class="space"><i></i></span></span>
+                                </button>
+                                <button type="button" role="radio" data-drive="card" aria-checked="false">
+                                    <i data-lucide="sd-card"></i>
+                                    <span><span class="t">Memory card</span><span class="s" data-space>–</span>
+                                        <span class="space"><i></i></span></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="uploading gone" id="uploading-wrap">
+                        <div>
+                            <h2><i data-lucide="loader-circle" class="icon spin" id="up-spin"></i>Uploading <span class="count" id="up-count"></span></h2>
+                            <div class="card list" id="uploading"></div>
+                        </div>
+                    </div>
+
+                    <h2><i data-lucide="folder-up"></i>Shared files <span class="count" id="files-total"></span></h2>
+                    <div class="filters" id="filters" role="group" aria-label="Show">
+                        <button type="button" data-kind="all" aria-pressed="true">All</button>
+                        <button type="button" data-kind="image" aria-pressed="false">Photos</button>
+                        <button type="button" data-kind="video" aria-pressed="false">Videos</button>
+                        <button type="button" data-kind="doc" aria-pressed="false">Documents</button>
+                        <button type="button" data-kind="other" aria-pressed="false">Other</button>
+                    </div>
+                    <div class="card list" id="files">
+                        <div class="empty">Loading…</div>
+                    </div>
+                </section>
+
+                <!-- ============ CHAT ============ -->
+                <section id="panel-chat" role="tabpanel" aria-labelledby="tab-chat" hidden>
+                    <div class="card chat">
+                        <div class="chat-log" id="notes" aria-live="polite">
+                            <div class="empty">Loading…</div>
+                        </div>
+                        <div class="composer">
+                            <div class="chips" id="attach"></div>
+                            <div class="compose-row">
+                                <button class="btn ghost" type="button" id="attach-new" title="Attach new files (they are saved in Shared files too)" aria-label="Attach new files"><i data-lucide="paperclip"></i></button>
+                                <button class="btn ghost" type="button" id="attach-tag" title="Tag files already shared" aria-label="Tag shared files"><i data-lucide="tag"></i></button>
+                                <input type="file" id="pick-chat" multiple hidden>
+                                <textarea id="note-text" rows="1" placeholder="Message or link…" aria-label="Message"></textarea>
+                                <button class="btn primary" type="button" id="note-send" disabled aria-label="Send"><i data-lucide="send"></i><span>Send</span></button>
+                            </div>
+                            <div class="compose-foot"><span id="note-hint">Enter sends · Shift + Enter for a new line</span><span id="attach-dest"></span></div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <aside>
+                <h2><i data-lucide="monitor"></i>Devices <span class="count" id="dev-count"></span></h2>
+                <div class="card" id="devices">
+                    <div class="empty">Loading…</div>
                 </div>
-                <div class="queue" id="queue"></div>
-            </div>
-
-            <div class="card text">
-                <textarea id="note-text" placeholder="Paste text or a link to send it to your other devices…" aria-label="Text to share"></textarea>
-                <div class="text-foot">
-                    <span id="note-hint">Ctrl + Enter sends</span>
-                    <button class="btn primary" type="button" id="note-send" disabled><i data-lucide="send"></i>Send text</button>
-                </div>
-            </div>
-        </div>
-
-        <h2><i data-lucide="folder-up"></i>Shared files <span class="count" id="files-count"></span></h2>
-        <div class="card list" id="files">
-            <div class="empty">Loading…</div>
-        </div>
-
-        <h2><i data-lucide="clipboard"></i>Shared text <span class="count" id="notes-count"></span></h2>
-        <div class="card list" id="notes">
-            <div class="empty">Loading…</div>
+            </aside>
         </div>
 
         <div class="foot">
             Files stay until you delete them. On the Redmi 6 Pro they are in <code>Download/ae-share</code> (phone storage) and
             <code>Android/data/com.termux/files/ae-share</code> (memory card): open them in its Files app, and anything you copy
-            into those folders there shows up here too. The memory card's music isn't touched. The last 50 texts are kept.
-            Anyone on the hotspot can open this page and see, download or delete what is here.
+            into those folders there shows up here too. The memory card's music isn't touched. The last 50 chat messages are kept;
+            files tagged in a message stay in Shared files. Anyone on the hotspot can open this page and see, download or delete what is here.
         </div>
     </div>
 
@@ -840,15 +1613,34 @@
         </div>
     </dialog>
 
-    <dialog id="view-dialog" aria-label="Photo">
+    <dialog id="view-dialog" aria-label="View file">
         <div class="dlg-head"><span id="view-name"></span><button class="btn ghost" type="button" data-close aria-label="Close"><i data-lucide="x"></i></button></div>
-        <div class="view-body"><img id="view-img" alt=""></div>
-        <div class="view-foot"><a class="btn primary" id="view-dl" download><i data-lucide="download"></i>Download</a></div>
+        <div class="view-body" id="view-body"></div>
+        <div class="view-foot">
+            <div class="meta" id="view-meta"></div>
+            <button class="btn" type="button" id="view-chat"><i data-lucide="message-square-plus"></i>Send to chat</button>
+            <a class="btn primary" id="view-dl" download><i data-lucide="download"></i>Download</a>
+        </div>
+    </dialog>
+
+    <dialog id="pick-dialog" aria-label="Tag shared files">
+        <div class="dlg-head"><span>Tag shared files</span><button class="btn ghost" type="button" data-close aria-label="Close"><i data-lucide="x"></i></button></div>
+        <div class="pick-body">
+            <label class="search" style="max-width:none;margin:0">
+                <i data-lucide="search"></i>
+                <input type="search" id="pick-q" placeholder="Search shared files" aria-label="Search shared files" autocomplete="off">
+            </label>
+            <div class="pick-list" id="pick-list"></div>
+        </div>
+        <div class="view-foot">
+            <div class="meta" id="pick-count">Nothing chosen</div>
+            <button class="btn primary" type="button" id="pick-add" disabled><i data-lucide="tag"></i>Tag in message</button>
+        </div>
     </dialog>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="../assets/share.bundle.js?v=e6cc043768" defer></script>
+    <script src="../assets/share.bundle.js?v=f0789074f1" defer></script>
     <script>
         const $ = (id) => document.getElementById(id);
         const icon = (name, cls) => window.shareIcon ? window.shareIcon(name, cls) : document.createTextNode("");
@@ -880,6 +1672,15 @@
             return d.toLocaleDateString(undefined, { day: "numeric", month: "short" }) + " " +
                 d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
         }
+        const clock = (ts) => new Date(ts * 1000).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+        function dayLabel(ts) {
+            const d = new Date(ts * 1000), today = new Date();
+            const start = (x) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+            const diff = Math.round((start(today) - start(d)) / 86400000);
+            if (diff === 0) return "Today";
+            if (diff === 1) return "Yesterday";
+            return d.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" });
+        }
         function fmtDuration(s) {
             if (!Number.isFinite(s)) return "";
             if (s < 60) return `${Math.ceil(s)} s`;
@@ -902,6 +1703,58 @@
             return data;
         }
 
+        // ---------- state from the last /share/api/list ----------
+        let files = [], notes = [], devices = [], you = null, backup = null, listTime = 0;
+        const fileKey = (f) => `${f.drive}/${f.name}`;
+        const fileUrl = (f) => `/share/files/${f.drive}/${encodeURIComponent(f.name)}`;
+        const byKey = () => new Map(files.map((f) => [fileKey(f), f]));
+
+        // ---------- tabs (#files / #chat) ----------
+        let tab = location.hash === "#chat" ? "chat" : "files";
+        function setTab(t, focus) {
+            tab = t;
+            for (const [name, b] of [["files", $("tab-files")], ["chat", $("tab-chat")]]) {
+                b.setAttribute("aria-selected", String(name === t));
+                $(`panel-${name}`).hidden = name !== t;
+            }
+            if (location.hash !== `#${t}`) history.replaceState(null, "", `#${t}`);
+            if (t === "chat") {
+                scrollChatToEnd();
+                if (focus) $("note-text").focus();
+            }
+        }
+        $("tab-files").addEventListener("click", () => setTab("files"));
+        $("tab-chat").addEventListener("click", () => setTab("chat"));
+        addEventListener("hashchange", () => setTab(location.hash === "#chat" ? "chat" : "files"));
+
+        // ---------- search ----------
+        let query = "";
+        const norm = (s) => String(s || "").toLowerCase();
+        const matches = (s) => !query || norm(s).includes(query);
+        function highlight(text) {
+            if (!query) return [text];
+            const out = [], low = norm(text);
+            let i = 0, j;
+            while ((j = low.indexOf(query, i)) !== -1) {
+                out.push(text.slice(i, j), el("mark", {}, text.slice(j, j + query.length)));
+                i = j + query.length;
+            }
+            out.push(text.slice(i));
+            return out;
+        }
+        $("q").addEventListener("input", () => {
+            query = norm($("q").value.trim());
+            $("q-clear").hidden = !query;
+            $("q-kbd").hidden = !!query;
+            renderAll(true);
+        });
+        $("q-clear").addEventListener("click", () => { $("q").value = ""; $("q").dispatchEvent(new Event("input")); $("q").focus(); });
+        $("q").addEventListener("keydown", (e) => { if (e.key === "Escape") { $("q").value = ""; $("q").dispatchEvent(new Event("input")); } });
+        addEventListener("keydown", (e) => {
+            const typing = /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName);
+            if (e.key === "/" && !typing && !document.querySelector("dialog[open]")) { e.preventDefault(); $("q").focus(); }
+        });
+
         // ---------- where to save ----------
         const DRIVE_KEY = "ae-share-drive";
         let drive = (() => { try { return localStorage.getItem(DRIVE_KEY) === "card" ? "card" : "phone"; } catch (e) { return "phone"; } })();
@@ -914,9 +1767,10 @@
                 b.setAttribute("aria-checked", String(b.dataset.drive === drive));
                 if (d) {
                     b.querySelector("[data-space]").textContent = d.ok ? `${fmtBytes(d.free)} free of ${fmtBytes(d.total)}` : "Not found";
-                    b.querySelector(".space div").style.width = d.ok ? `${(d.total - d.free) / d.total * 100}%` : "0";
+                    b.querySelector(".space i").style.width = d.ok ? `${(d.total - d.free) / d.total * 100}%` : "0";
                 }
             }
+            $("attach-dest").textContent = `New files go to ${drive === "card" ? "the memory card" : "phone storage"}`;
         }
         $("dest").addEventListener("click", (e) => {
             const b = e.target.closest("button");
@@ -927,40 +1781,86 @@
         });
 
         // ---------- uploads: one at a time, in the order chosen ----------
+        // target "files": shown in the Uploading section, then merged into Shared files.
+        // target "chat":  shown as a chip in the message box, then tagged in the message.
         const queue = [];
         let uploading = null;
+        const arrived = new Map();   // file key -> time it finished uploading (for the highlight)
+        const KIND_ICON = { image: "file-image", video: "film", audio: "file-music", pdf: "file-text", doc: "file-text", archive: "file-archive", apk: "package", other: "file" };
 
-        function addFiles(list) {
+        function guessKind(name) {
+            const ext = (name.split(".").pop() || "").toLowerCase();
+            if (/^(jpe?g|png|gif|webp|heic|heif|bmp|svg)$/.test(ext)) return "image";
+            if (/^(mp4|mkv|webm|mov|avi|3gp|m4v)$/.test(ext)) return "video";
+            if (/^(mp3|m4a|aac|ogg|opus|wav|flac|amr)$/.test(ext)) return "audio";
+            if (ext === "pdf") return "pdf";
+            if (/^(zip|rar|7z|tar|gz|tgz|xz|bz2)$/.test(ext)) return "archive";
+            if (/^(apks?|xapk)$/.test(ext)) return "apk";
+            return "doc";
+        }
+
+        function addFiles(list, target = "files") {
             for (const file of list) {
-                const item = { file, drive, row: null, xhr: null, state: "waiting" };
-                const bar = el("div");
-                const meta = el("span", { class: "m" }, `${fmtBytes(file.size)} · waiting`);
-                const x = el("button", { class: "btn ghost x", type: "button", title: "Cancel", "aria-label": `Cancel ${file.name}`, onclick: () => cancel(item) }, icon("x"));
-                item.row = el("div", { class: "up" }, el("span", { class: "n", title: file.name }, file.name), meta, x, el("div", { class: "bar" }, bar));
-                item.meta = meta;
-                item.bar = bar;
-                item.x = x;
-                $("queue").append(item.row);
+                const item = { file, drive, target, state: "waiting", loaded: 0, xhr: null, result: null };
+                if (target === "files") buildUpRow(item); else compose.push({ item });
                 queue.push(item);
             }
+            renderUploads();
+            renderCompose();
             next();
+        }
+
+        function buildUpRow(item) {
+            const file = item.file;
+            let thumb = el("div", { class: "thumb" }, icon(KIND_ICON[guessKind(file.name)] || "file"));
+            if (/^image\/(jpeg|png|gif|webp)$/.test(file.type) && file.size < 15 * 1024 * 1024) {
+                const url = URL.createObjectURL(file);
+                thumb = el("div", { class: "thumb" }, el("img", { src: url, alt: "", onload: () => URL.revokeObjectURL(url) }));
+            }
+            item.meta = el("div", { class: "m" }, `${fmtBytes(file.size)} · waiting`);
+            item.bar = el("i");
+            item.x = el("button", { class: "btn ghost", type: "button", title: "Cancel", "aria-label": `Cancel ${file.name}`, onclick: () => cancel(item) }, icon("x"));
+            item.row = el("div", { class: "up" }, thumb,
+                el("div", {}, el("div", { class: "n", title: file.name }, file.name), item.meta, el("div", { class: "bar" }, item.bar)),
+                el("div", { class: "acts" }, item.x));
+            $("uploading").append(item.row);
+        }
+
+        function renderUploads() {
+            const rows = $("uploading").querySelectorAll(".up:not(.leaving)");
+            const active = queue.filter((i) => i.target === "files").length + (uploading && uploading.target === "files" ? 1 : 0);
+            $("uploading-wrap").classList.toggle("gone", rows.length === 0);
+            $("up-count").textContent = active ? String(active) : "";
+            $("up-spin").style.visibility = active ? "" : "hidden";
+        }
+
+        function removeUpRow(item) {
+            item.row.classList.add("leaving");
+            setTimeout(() => { item.row.remove(); renderUploads(); }, 380);
+            renderUploads();
         }
 
         function finish(item, state, text) {
             item.state = state;
+            if (item.target === "chat") { renderCompose(); return; }
             item.row.classList.add(state);
             item.meta.textContent = text;
-            item.x.replaceWith(el("button", {
-                class: "btn ghost x", type: "button", title: "Remove from this list", "aria-label": "Remove from this list",
-                onclick: () => item.row.remove()
-            }, icon(state === "done" ? "check" : "x")));
-            if (state === "done") setTimeout(() => item.row.remove(), 8000);
+            if (state === "done") {
+                item.bar.style.width = "100%";
+                item.x.replaceWith(el("span", { class: "tag bak", title: "Saved" }, icon("check")));
+            } else {
+                item.x.replaceWith(el("button", {
+                    class: "btn ghost", type: "button", title: "Remove from this list", "aria-label": "Remove from this list",
+                    onclick: () => removeUpRow(item)
+                }, icon("x")));
+            }
         }
 
         function cancel(item) {
             if (item.state === "waiting") {
                 queue.splice(queue.indexOf(item), 1);
-                item.row.remove();
+                if (item.row) item.row.remove();
+                renderUploads();
             } else if (item.xhr) {
                 item.xhr.abort();
             }
@@ -969,7 +1869,7 @@
         function next() {
             if (uploading) return;
             const item = queue.shift();
-            if (!item) return;
+            if (!item) return renderUploads();
             const d = drives[item.drive];
             if (d && d.ok && d.max_file && item.file.size > d.max_file) {
                 finish(item, "failed", "4 GB or bigger: can't go on the memory card. Choose phone storage.");
@@ -981,6 +1881,7 @@
             }
             uploading = item;
             item.state = "sending";
+            renderUploads();
             const xhr = new XMLHttpRequest();
             item.xhr = xhr;
             const started = performance.now();
@@ -988,24 +1889,33 @@
             xhr.open("PUT", `/share/api/upload?${q}`);
             xhr.upload.onprogress = (e) => {
                 if (!e.lengthComputable) return;
+                item.loaded = e.loaded;
                 const secs = (performance.now() - started) / 1000;
                 const rate = e.loaded / Math.max(secs, .001);
                 const pct = e.total ? e.loaded / e.total * 100 : 0;
+                if (item.target === "chat") return renderCompose();
                 item.bar.style.width = `${pct}%`;
                 item.meta.textContent = `${fmtBytes(e.loaded)} of ${fmtBytes(e.total)} · ${fmtBytes(rate)}/s` +
                     (secs > 1.5 && rate > 0 && e.loaded < e.total ? ` · ${fmtDuration((e.total - e.loaded) / rate)} left` : "");
             };
-            const done = (state, text) => {
+            const done = async (state, text) => {
                 uploading = null;
                 finish(item, state, text);
-                refresh();
+                if (state === "done") {
+                    const key = `${item.result.drive}/${item.result.name}`;
+                    arrived.set(key, Date.now());
+                    setTimeout(() => arrived.delete(key), 3000);
+                    await refresh();
+                    // The file is now in Shared files (highlighted): let the upload row slide away into it.
+                    if (item.target === "files") setTimeout(() => removeUpRow(item), 700);
+                }
                 next();
             };
             xhr.onload = () => {
                 let data = {};
                 try { data = JSON.parse(xhr.responseText); } catch (e) { /* not JSON */ }
                 if (xhr.status === 200 && data.ok) {
-                    item.bar.style.width = "100%";
+                    item.result = { drive: data.drive, name: data.name };
                     const secs = (performance.now() - started) / 1000;
                     const renamed = data.name !== item.file.name ? ` · saved as ${data.name}` : "";
                     done("done", `${fmtBytes(data.size)} sent in ${fmtDuration(secs)}${renamed}`);
@@ -1019,11 +1929,11 @@
         }
 
         const pick = $("pick");
-        pick.addEventListener("change", () => { addFiles([...pick.files]); pick.value = ""; });
+        pick.addEventListener("change", () => { addFiles([...pick.files], "files"); pick.value = ""; });
         $("zone").addEventListener("click", () => pick.click());
         $("zone").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick.click(); } });
 
-        // Drag and drop anywhere on the page.
+        // Drag and drop anywhere on the page: into the chat while the Chat tab is open, else into Shared files.
         let dragDepth = 0;
         const hasFiles = (e) => [...(e.dataTransfer?.types || [])].includes("Files");
         addEventListener("dragenter", (e) => { if (hasFiles(e)) { dragDepth++; document.body.classList.add("dragging"); } });
@@ -1034,38 +1944,130 @@
             e.preventDefault();
             dragDepth = 0;
             document.body.classList.remove("dragging");
-            addFiles([...e.dataTransfer.files]);
+            addFiles([...e.dataTransfer.files], tab === "chat" ? "chat" : "files");
         });
-        // Pasting a screenshot or copied file anywhere outside the text box sends it as a file.
+        // Pasting a screenshot or copied file: into the message when in the chat, else into Shared files.
         addEventListener("paste", (e) => {
-            if (e.target === $("note-text")) return;
-            const files = [...(e.clipboardData?.files || [])];
-            if (files.length) { e.preventDefault(); addFiles(files); }
+            const pasted = [...(e.clipboardData?.files || [])];
+            if (!pasted.length) return;
+            if (e.target === $("q") || e.target === $("pick-q")) return;
+            e.preventDefault();
+            addFiles(pasted, tab === "chat" ? "chat" : "files");
         });
 
         addEventListener("beforeunload", (e) => {
             if (uploading || queue.length) { e.preventDefault(); e.returnValue = ""; }
         });
 
-        // ---------- text ----------
+        // ---------- chat: message box ----------
+        // compose = [{item}] (a new file being uploaded) or [{ref: {drive, name}}] (a shared file tagged)
+        let compose = [];
         const noteText = $("note-text");
-        noteText.addEventListener("input", () => { $("note-send").disabled = !noteText.value.trim(); });
-        noteText.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); sendNote(); } });
+        const touch = matchMedia("(pointer: coarse)").matches;  // phones: Enter makes a new line, the button sends
+        const composeRefs = () => compose.map((c) => c.ref || (c.item.state === "done" && c.item.result)).filter(Boolean);
+        const composeBusy = () => compose.some((c) => c.item && (c.item.state === "waiting" || c.item.state === "sending"));
+
+        function renderCompose() {
+            const files = byKey();
+            $("attach").replaceChildren(...compose.map((c) => {
+                const remove = el("button", {
+                    class: "btn ghost", type: "button", title: "Remove", "aria-label": "Remove", onclick: () => {
+                        if (c.item && c.item.state !== "done" && c.item.state !== "failed") cancel(c.item);
+                        compose = compose.filter((x) => x !== c);
+                        renderCompose();
+                    }
+                }, icon("x"));
+                if (c.ref) {
+                    const f = files.get(fileKey(c.ref));
+                    return el("span", { class: "chip", title: c.ref.name }, icon("tag"), el("span", { class: "nm" }, c.ref.name),
+                        f && el("span", { class: "pct" }, fmtBytes(f.size)), remove);
+                }
+                const it = c.item, pct = it.file.size ? Math.round(it.loaded / it.file.size * 100) : 0;
+                const state = it.state === "done" ? "" : it.state === "failed" ? "failed" : it.state === "waiting" ? "waiting" : `${pct}%`;
+                return el("span", { class: `chip ${it.state === "failed" ? "failed" : ""}`, title: it.file.name },
+                    icon(it.state === "done" ? "paperclip" : it.state === "failed" ? "triangle-alert" : "loader-circle", it.state === "sending" || it.state === "waiting" ? "icon spin" : "icon"),
+                    el("span", { class: "nm" }, it.file.name), state && el("span", { class: "pct" }, state), remove,
+                    it.state === "sending" && el("span", { class: "prog", style: `width:${pct}%` }));
+            }));
+            const busy = composeBusy();
+            $("note-send").disabled = busy || (!noteText.value.trim() && !composeRefs().length);
+            $("note-hint").textContent = busy ? "Waiting for the files to finish uploading…" : touch ? "" : "Enter sends · Shift + Enter for a new line";
+        }
+
+        function autoGrow() {
+            noteText.style.height = "auto";
+            noteText.style.height = `${Math.min(noteText.scrollHeight + 2, 180)}px`;
+            noteText.style.overflowY = noteText.scrollHeight + 2 > 180 ? "auto" : "hidden";
+        }
+        noteText.addEventListener("input", () => { autoGrow(); renderCompose(); });
+        noteText.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" && !e.shiftKey && !e.isComposing && !touch) { e.preventDefault(); sendNote(); }
+            else if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); sendNote(); }
+        });
         $("note-send").addEventListener("click", sendNote);
+        $("attach-new").addEventListener("click", () => $("pick-chat").click());
+        $("pick-chat").addEventListener("change", () => { addFiles([...$("pick-chat").files], "chat"); $("pick-chat").value = ""; });
+
+        function tagFiles(refs) {
+            for (const r of refs) {
+                if (!composeRefs().some((x) => fileKey(x) === fileKey(r))) compose.push({ ref: { drive: r.drive, name: r.name } });
+            }
+            renderCompose();
+            setTab("chat", true);
+        }
+
         async function sendNote() {
             const text = noteText.value.trim();
-            if (!text) return;
+            const refs = composeRefs();
+            if ((!text && !refs.length) || composeBusy()) return;
             $("note-send").disabled = true;
             try {
-                await post("/share/api/note", { text });
+                await post("/share/api/note", { text, files: refs });
                 noteText.value = "";
-                toast("Text sent");
-                refresh();
+                compose = [];
+                autoGrow();
+                renderCompose();
+                stickToEnd = true;
+                await refresh();
             } catch (err) {
                 toast(err.message);
-                $("note-send").disabled = false;
+                renderCompose();
             }
         }
+
+        // ---------- tag picker ----------
+        const picked = new Set();
+        function renderPick() {
+            const q = norm($("pick-q").value.trim());
+            const list = files.filter((f) => !q || norm(f.name).includes(q));
+            $("pick-list").replaceChildren(...(list.length ? list.map((f) => {
+                const key = fileKey(f);
+                return el("label", { class: "pick-row" },
+                    el("input", { type: "checkbox", checked: picked.has(key), onchange: (e) => { e.target.checked ? picked.add(key) : picked.delete(key); pickCount(); } }),
+                    thumbFor(f),
+                    el("div", { class: "info", style: "flex:1;min-width:0" },
+                        el("span", { class: "name", style: "display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:.86rem" }, f.name),
+                        el("div", { class: "meta" }, el("span", {}, fmtBytes(f.size)), el("span", {}, ago(f.mtime)))));
+            }) : [el("div", { class: "empty" }, files.length ? "No file matches." : "Nothing shared yet.")]));
+            pickCount();
+        }
+        function pickCount() {
+            $("pick-count").textContent = picked.size ? `${picked.size} chosen` : "Nothing chosen";
+            $("pick-add").disabled = !picked.size;
+        }
+        $("attach-tag").addEventListener("click", () => {
+            picked.clear();
+            $("pick-q").value = "";
+            renderPick();
+            $("pick-dialog").showModal();
+            $("pick-q").focus();
+        });
+        $("pick-q").addEventListener("input", renderPick);
+        $("pick-add").addEventListener("click", () => {
+            const m = byKey();
+            tagFiles([...picked].map((k) => m.get(k)).filter(Boolean));
+            $("pick-dialog").close();
+        });
 
         // Copy works on plain http too (navigator.clipboard needs https, so fall back to a hidden text box).
         async function copyText(text) {
@@ -1086,16 +2088,16 @@
             return ok;
         }
 
-        // Plain text with web links made clickable (built from text nodes, never as HTML).
+        // Plain text with web links made clickable (built from text nodes, never as HTML), search matches marked.
         function linkify(text) {
             const out = [];
             const re = /\bhttps?:\/\/[^\s<>"']+[^\s<>"'.,;:!?)\]]/gi;
             let last = 0, m;
             while ((m = re.exec(text))) {
-                out.push(text.slice(last, m.index), el("a", { href: m[0], target: "_blank", rel: "noopener noreferrer" }, m[0]));
+                out.push(...highlight(text.slice(last, m.index)), el("a", { href: m[0], target: "_blank", rel: "noopener noreferrer" }, m[0]));
                 last = m.index + m[0].length;
             }
-            out.push(text.slice(last));
+            out.push(...highlight(text.slice(last)));
             return out;
         }
 
@@ -1117,104 +2119,301 @@
             return b;
         }
 
-        // ---------- lists ----------
-        const KIND_ICON = { image: "file-image", video: "film", audio: "file-music", pdf: "file-text", doc: "file-text", archive: "file-archive", apk: "package", other: "file" };
+        // ---------- what can be viewed in the page (everything else: Download only) ----------
         const THUMB_EXT = /\.(jpe?g|png|gif|webp)$/i;
-        const fileUrl = (f) => `/share/files/${f.drive}/${encodeURIComponent(f.name)}`;
-        let lastFilesSig = "", lastNotesSig = "", seen = null;
+        const VIDEO_EXT = /\.(mp4|webm|m4v|mov)$/i;
+        const AUDIO_EXT = /\.(mp3|m4a|aac|ogg|opus|wav|flac)$/i;
+        const TEXT_EXT = /\.(txt|md|json|log|csv|py|js|sh|conf|ini|yml|yaml|xml)$/i;
+        function viewKind(f) {
+            if (THUMB_EXT.test(f.name)) return "image";
+            if (VIDEO_EXT.test(f.name)) return "video";
+            if (AUDIO_EXT.test(f.name)) return "audio";
+            if (TEXT_EXT.test(f.name) && f.size < 1024 * 1024) return "text";
+            return null;
+        }
+        function thumbFor(f) {
+            if (f.kind === "image" && THUMB_EXT.test(f.name) && f.size < 4 * 1024 * 1024) {
+                return el("div", { class: "thumb" },
+                    el("img", { src: fileUrl(f), alt: "", loading: "lazy", decoding: "async", onerror: (e) => e.target.replaceWith(icon("file-image")) }));
+            }
+            return el("div", { class: "thumb" }, icon(KIND_ICON[f.kind] || "file"));
+        }
 
-        function renderFiles(files) {
-            const sig = JSON.stringify(files) + Math.floor(Date.now() / 60000);
-            if (sig === lastFilesSig) return;
+        // ---------- R4 backup ----------
+        let backedUp = new Set();
+        const backupKnown = () => backup && backup.host && backup.ok;
+        function backupTag(f) {
+            if (!backupKnown()) return null;
+            if (backedUp.has(fileKey(f))) {
+                return el("span", { class: "tag bak", title: `The Redmi 4 keeps a copy (backup checked ${ago(backup.checked)})` }, icon("shield-check"), "On R4");
+            }
+            const lim = backup.limits;
+            return el("span", {
+                class: "tag nobak",
+                title: lim ? `Not backed up: the Redmi 4 keeps only the newest ${lim.backup_files} files, up to ${lim.backup_mb} MB together` : "Not backed up on the Redmi 4"
+            }, icon("shield-off"), "Not on R4");
+        }
+
+        // ---------- files list ----------
+        let kindFilter = "all", lastFilesSig = "", lastNotesSig = "", lastDevSig = "", seen = null;
+        const KIND_GROUP = { image: "image", video: "video", pdf: "doc", doc: "doc" };
+        $("filters").addEventListener("click", (e) => {
+            const b = e.target.closest("button");
+            if (!b) return;
+            kindFilter = b.dataset.kind;
+            for (const x of $("filters").querySelectorAll("button")) x.setAttribute("aria-pressed", String(x === b));
+            renderFiles(true);
+        });
+
+        function renderFiles(force) {
+            const sig = JSON.stringify(files) + [...backedUp].join() + query + kindFilter + arrived.size + Math.floor(Date.now() / 60000);
+            if (!force && sig === lastFilesSig) return;
             lastFilesSig = sig;
+            const shown = files.filter((f) => matches(f.name) && (kindFilter === "all" || (KIND_GROUP[f.kind] || "other") === kindFilter));
             const total = files.reduce((a, f) => a + f.size, 0);
-            $("files-count").textContent = files.length ? `${files.length} · ${fmtBytes(total)}` : "";
+            $("files-count").textContent = query ? `${files.filter((f) => matches(f.name)).length}` : String(files.length);
+            $("files-total").textContent = files.length ? (shown.length !== files.length ? `${shown.length} of ${files.length}` : `${files.length} · ${fmtBytes(total)}`) : "";
             const box = $("files");
-            if (!files.length) {
-                box.replaceChildren(el("div", { class: "empty" }, "Nothing shared yet. Send a file above, then open this page on the other device to download it."));
+            if (!shown.length) {
+                box.replaceChildren(el("div", { class: "empty" }, files.length ? "No file matches." :
+                    "Nothing shared yet. Send a file above, then open this page on the other device to download it."));
                 return;
             }
-            box.replaceChildren(...files.map((f) => {
-                const url = fileUrl(f);
-                const isNew = seen && !seen.has(`${f.drive}/${f.name}`) || Date.now() / 1000 - f.mtime < 120;
-                const thumb = f.kind === "image" && THUMB_EXT.test(f.name) && f.size < 4 * 1024 * 1024 ?
-                    el("button", { class: "thumb", type: "button", title: "View", "aria-label": `View ${f.name}`, onclick: () => view(f) },
-                        el("img", { src: url, alt: "", loading: "lazy", decoding: "async", onerror: (e) => e.target.replaceWith(icon("file-image")) })) :
-                    el("div", { class: "thumb" }, icon(KIND_ICON[f.kind] || "file"));
-                return el("div", { class: "row" },
-                    thumb,
+            const now = Date.now();
+            box.replaceChildren(...shown.map((f) => {
+                const key = fileKey(f);
+                const isNew = seen && !seen.has(key) || now / 1000 - f.mtime < 120;
+                const justArrived = arrived.has(key) && now - arrived.get(key) < 2500;
+                const vk = viewKind(f);
+                return el("div", { class: `row${justArrived ? " arrived" : ""}`, "data-key": key },
+                    thumbFor(f),
                     el("div", { class: "info" },
-                        el("a", { class: "name", href: url, download: f.name, title: f.name }, f.name),
+                        el("span", { class: "name", title: f.name }, highlight(f.name)),
                         el("div", { class: "meta" },
                             el("span", {}, fmtBytes(f.size)),
                             el("span", {}, ago(f.mtime)),
                             el("span", { class: "tag" }, icon(f.drive === "card" ? "sd-card" : "hard-drive"), f.drive === "card" ? "Memory card" : "Phone"),
+                            backupTag(f),
                             isNew && el("span", { class: "tag new" }, "New"))),
                     el("div", { class: "acts" },
-                        el("a", { class: "btn", href: url, download: f.name, title: `Download ${f.name}` }, icon("download"), el("span", {}, "Download")),
+                        vk && el("button", { class: "btn", type: "button", title: `View ${f.name}`, onclick: () => view(f) }, icon("eye"), el("span", {}, "View")),
+                        el("a", { class: "btn", href: fileUrl(f), download: f.name, title: `Download ${f.name}` }, icon("download"), el("span", {}, "Download")),
+                        el("button", { class: "btn ghost", type: "button", title: "Tag in a chat message", "aria-label": `Tag ${f.name} in a chat message`, onclick: () => tagFiles([f]) }, icon("message-square-plus")),
                         deleteButton(f.name, () => post("/share/api/delete", { drive: f.drive, name: f.name }))));
             }));
         }
 
-        function renderNotes(notes) {
-            const sig = JSON.stringify(notes) + Math.floor(Date.now() / 60000);
-            if (sig === lastNotesSig) return;
+        // ---------- chat log ----------
+        let stickToEnd = true;
+        const devName = (ip) => (devices.find((d) => d.ip === ip) || {}).name;
+        const fromIcon = (label) => /Windows|Mac|Linux/.test(label || "") ? "laptop" : "smartphone";
+        function scrollChatToEnd() {
+            const log = $("notes");
+            requestAnimationFrame(() => { log.scrollTop = log.scrollHeight; });
+        }
+        $("notes").addEventListener("scroll", () => {
+            const log = $("notes");
+            stickToEnd = log.scrollHeight - log.scrollTop - log.clientHeight < 60;
+        });
+
+        function noteMatches(n) {
+            if (!query) return true;
+            return matches(n.text) || matches(n.from) || matches(devName(n.ip)) || (n.files || []).some((f) => matches(f.name));
+        }
+
+        function attachment(ref, files) {
+            const f = files.get(fileKey(ref));
+            if (!f) {
+                return el("div", { class: "att-file gone", title: "This file was deleted from Shared files" },
+                    el("div", { class: "thumb", style: "width:32px;height:32px;flex-basis:32px" }, icon("file")),
+                    el("div", { class: "info" }, el("span", { class: "name" }, highlight(ref.name)), el("div", { class: "meta" }, "Deleted")));
+            }
+            return el("div", { class: "att-file" },
+                el("div", { class: "thumb", style: "width:32px;height:32px;flex-basis:32px" }, icon(KIND_ICON[f.kind] || "file")),
+                el("div", { class: "info" }, el("span", { class: "name", title: f.name }, highlight(f.name)),
+                    el("div", { class: "meta" }, el("span", {}, fmtBytes(f.size)), backupTag(f))),
+                viewKind(f) && el("button", { class: "btn ghost", type: "button", title: "View", "aria-label": `View ${f.name}`, onclick: () => view(f) }, icon("eye")),
+                el("a", { class: "btn ghost", href: fileUrl(f), download: f.name, title: "Download", "aria-label": `Download ${f.name}` }, icon("download")));
+        }
+
+        function renderNotes(force) {
+            const sig = JSON.stringify(notes) + JSON.stringify(files.map(fileKey)) + JSON.stringify(devices.map((d) => d.name)) + query + Math.floor(Date.now() / 60000);
+            if (!force && sig === lastNotesSig) return;
             lastNotesSig = sig;
-            $("notes-count").textContent = notes.length ? String(notes.length) : "";
-            const box = $("notes");
-            if (!notes.length) {
-                box.replaceChildren(el("div", { class: "empty" }, "No text yet. Paste a link or a message above to send it."));
+            const shown = notes.filter(noteMatches).slice().reverse();  // oldest first, like a chat
+            $("notes-count").textContent = String(query ? shown.length : notes.length);
+            const log = $("notes");
+            const wasAtEnd = stickToEnd;
+            if (!shown.length) {
+                log.replaceChildren(el("div", { class: "empty", style: "margin:auto" }, notes.length ? "No message matches." :
+                    "No messages yet. Write a note, paste a link, or attach photos and files below."));
                 return;
             }
-            box.replaceChildren(...notes.map((n) => {
-                const fromIcon = /Windows|Mac|Linux/.test(n.from) ? "laptop" : "smartphone";
-                return el("div", { class: "row note" },
-                    el("div", { class: "thumb" }, icon(fromIcon)),
-                    el("div", { class: "info" },
-                        el("div", { class: "body" }, linkify(n.text)),
-                        el("div", { class: "meta" }, el("span", {}, n.from), el("span", {}, ago(n.ts)))),
-                    el("div", { class: "acts" },
-                        el("button", {
-                            class: "btn", type: "button", title: "Copy", onclick: async () => toast(await copyText(n.text) ? "Copied" : "Couldn't copy: select the text and copy it")
-                        }, icon("copy"), el("span", {}, "Copy")),
-                        deleteButton("this text", () => post("/share/api/note/delete", { id: n.id }))));
-            }));
+            const m = byKey(), out = [];
+            let lastDay = "";
+            for (const n of shown) {
+                const day = dayLabel(n.ts);
+                if (day !== lastDay) { out.push(el("div", { class: "day" }, day)); lastDay = day; }
+                const mine = n.ip && n.ip === you;
+                const name = devName(n.ip) || n.from;
+                const refs = n.files || [];
+                const imgs = refs.filter((r) => { const f = m.get(fileKey(r)); return f && THUMB_EXT.test(f.name) && f.size < 15 * 1024 * 1024; });
+                const others = refs.filter((r) => !imgs.includes(r));
+                out.push(el("div", { class: `msg${mine ? " mine" : ""}` },
+                    el("div", { class: "who" }, icon(fromIcon(n.from)), highlight(mine ? `${name} (you)` : name), el("span", {}, "·"), el("span", { title: new Date(n.ts * 1000).toLocaleString() }, clock(n.ts))),
+                    el("div", { class: "bubble-row" },
+                        el("div", { class: "bubble" },
+                            n.text && el("div", { class: "body" }, linkify(n.text)),
+                            imgs.length > 0 && el("div", { class: "att-imgs" }, imgs.map((r) => {
+                                const f = m.get(fileKey(r));
+                                return el("button", { class: "att-img", type: "button", title: `View ${f.name}`, "aria-label": `View ${f.name}`, onclick: () => view(f) },
+                                    el("img", { src: fileUrl(f), alt: f.name, loading: "lazy", decoding: "async" }));
+                            })),
+                            others.map((r) => attachment(r, m))),
+                        el("div", { class: "msg-acts" },
+                            n.text && el("button", { class: "btn ghost", type: "button", title: "Copy text", "aria-label": "Copy text", onclick: async () => toast(await copyText(n.text) ? "Copied" : "Couldn't copy: select the text and copy it") }, icon("copy")),
+                            deleteButton("this message", () => post("/share/api/note/delete", { id: n.id }))))));
+            }
+            log.replaceChildren(...out);
+            if (wasAtEnd) scrollChatToEnd();
         }
 
-        function view(f) {
+        // ---------- devices ----------
+        const ONLINE_S = 60;
+        function devIcon(d) {
+            if (d.role === "backup") return "database-backup";
+            return /Windows|Mac|Linux/.test(d.ua || "") ? "laptop" : "smartphone";
+        }
+        function renderDevices(force) {
+            const sig = JSON.stringify(devices) + JSON.stringify(backup) + JSON.stringify(drives) + you + Math.floor(Date.now() / 15000);
+            if (!force && sig === lastDevSig) return;
+            lastDevSig = sig;
+            const now = listTime || Date.now() / 1000;
+            const ph = drives.phone, card = drives.card;
+            const rows = [el("div", { class: "dev on" },
+                el("div", { class: "dev-ic" }, icon("server"), el("span", { class: "dot" })),
+                el("div", { class: "info" },
+                    el("div", { class: "top" }, el("span", { class: "nm" }, "Redmi 6 Pro"), el("span", { class: "role fs", title: "File server: keeps the files and messages" }, "FS")),
+                    el("div", { class: "sub" }, ph && ph.ok ? `${fmtBytes(ph.free)} free` : "Keeps everything here",
+                        card && card.ok ? ` · card ${fmtBytes(card.free)}` : "")))];
+            let backupSeen = false;
+            for (const d of devices) {
+                const online = now - d.last < ONLINE_S;
+                const isYou = d.ip === you;
+                let sub = online ? (isYou ? "This device" : "Online") : `Seen ${ago(d.last)}`, cls = online ? "on" : "";
+                let role = el("span", { class: "role" }, /Windows|Mac|Linux/.test(d.ua || "") ? "PC" : "Phone");
+                if (d.role === "backup") {
+                    backupSeen = true;
+                    role = el("span", { class: "role bak", title: "Backup: keeps copies of the newest shared files and all messages" }, "BAK");
+                    if (backup && backup.host === d.ip) {
+                        if (backup.ok) sub = `${(backup.files || []).length} files backed up${backup.at ? ` · ${ago(backup.at)}` : ""}`;
+                        else { sub = "Backup not answering"; cls = "warn"; }
+                    }
+                }
+                rows.push(el("div", { class: `dev ${cls}`, title: d.ip },
+                    el("div", { class: "dev-ic" }, icon(devIcon(d)), el("span", { class: "dot" })),
+                    el("div", { class: "info" },
+                        el("div", { class: "top" }, el("span", { class: "nm" }, d.name), role, isYou && el("span", { class: "role you" }, "You"),
+                            el("button", { class: "btn ghost edit", type: "button", title: "Rename", "aria-label": `Rename ${d.name}`, onclick: (e) => rename(d, e.currentTarget) }, icon("pencil"))),
+                        el("div", { class: "sub" }, sub))));
+            }
+            if (!backupSeen && backup && backup.host) {
+                rows.push(el("div", { class: "dev warn" },
+                    el("div", { class: "dev-ic" }, icon("database-backup"), el("span", { class: "dot" })),
+                    el("div", { class: "info" }, el("div", { class: "top" }, el("span", { class: "nm" }, "Redmi 4"), el("span", { class: "role bak" }, "BAK")),
+                        el("div", { class: "sub" }, backup.ok ? `${(backup.files || []).length} files backed up` : "Not seen lately"))));
+            }
+            rows.push(el("div", { class: "dev-note" }, "Devices that opened this page in the last day. Tap the pencil to name one; everyone sees the name."));
+            $("dev-count").textContent = String(devices.filter((d) => now - d.last < ONLINE_S).length + 1) + " online";
+            $("devices").replaceChildren(...rows);
+        }
+        function rename(d, btn) {
+            const input = el("input", { value: d.name, maxlength: 40, "aria-label": "Device name" });
+            const nm = btn.parentElement.querySelector(".nm");
+            nm.replaceWith(input);
+            input.focus();
+            input.select();
+            let done = false;
+            const save = async (ok) => {
+                if (done) return;
+                done = true;
+                const name = input.value.trim();
+                if (ok && name !== d.name) {
+                    try { await post("/share/api/device", { ip: d.ip, name: name === d.default ? "" : name }); } catch (err) { toast(err.message); }
+                }
+                lastDevSig = "";
+                await refresh();
+                renderDevices(true);
+            };
+            input.addEventListener("keydown", (e) => { if (e.key === "Enter") save(true); if (e.key === "Escape") save(false); });
+            input.addEventListener("blur", () => save(true));
+        }
+
+        function renderAll(force) {
+            renderFiles(force);
+            renderNotes(force);
+            renderDevices(force);
+            if (force || compose.some((c) => c.ref)) renderCompose();
+        }
+
+        // ---------- viewer (only opens from a View button or a photo in the chat) ----------
+        let viewing = null;
+        async function view(f) {
+            viewing = f;
+            const url = fileUrl(f), kind = viewKind(f), body = $("view-body");
             $("view-name").textContent = f.name;
-            $("view-img").src = fileUrl(f);
-            $("view-dl").href = fileUrl(f);
+            $("view-dl").href = url;
             $("view-dl").setAttribute("download", f.name);
+            $("view-meta").replaceChildren(el("span", {}, fmtBytes(f.size)), el("span", {}, ago(f.mtime)), backupTag(f));
+            if (kind === "image") body.replaceChildren(el("img", { src: url, alt: f.name }));
+            else if (kind === "video") body.replaceChildren(el("video", { src: url, controls: true, autoplay: true, playsinline: true }));
+            else if (kind === "audio") body.replaceChildren(el("audio", { src: url, controls: true, autoplay: true }));
+            else if (kind === "text") {
+                const pre = el("pre", {}, "Loading…");
+                body.replaceChildren(pre);
+                fetch(url).then((r) => r.ok ? r.text() : Promise.reject(new Error(`HTTP ${r.status}`)))
+                    .then((t) => { pre.textContent = t; }, (err) => { pre.textContent = `Couldn't open it (${err.message}). Download it instead.`; });
+            }
             $("view-dialog").showModal();
         }
+        $("view-chat").addEventListener("click", () => { if (viewing) tagFiles([viewing]); $("view-dialog").close(); });
+        $("view-dialog").addEventListener("close", () => { $("view-body").replaceChildren(); viewing = null; });
 
         // ---------- refresh (every 4 s while the page is visible) ----------
-        let refreshing = false, failures = 0;
-        async function refresh() {
-            if (refreshing) return;
-            refreshing = true;
-            try {
-                const res = await fetch("/share/api/list", { cache: "no-store" });
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                const data = await res.json();
-                $("offline").hidden = true;
-                drives = Object.fromEntries(data.drives.map((d) => [d.id, d]));
-                if (drives[drive] && !drives[drive].ok) drive = "phone";
-                renderDrives();
-                renderFiles(data.files);
-                renderNotes(data.notes);
-                if (!seen) seen = new Set(data.files.map((f) => `${f.drive}/${f.name}`));
-                failures = 0;
-            } catch (err) {
-                // One dropped request on the hotspot is normal; warn after two in a row (8 s).
-                if (++failures >= 2) $("offline").hidden = false;
-            } finally {
-                refreshing = false;
-            }
+        let refreshing = null, failures = 0;
+        function refresh() {
+            if (refreshing) return refreshing;
+            refreshing = (async () => {
+                try {
+                    const res = await fetch("/share/api/list", { cache: "no-store" });
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    const data = await res.json();
+                    $("offline").hidden = true;
+                    drives = Object.fromEntries(data.drives.map((d) => [d.id, d]));
+                    if (drives[drive] && !drives[drive].ok) drive = "phone";
+                    files = data.files || [];
+                    notes = data.notes || [];
+                    devices = data.devices || [];
+                    you = data.you || null;
+                    backup = data.backup || null;
+                    listTime = data.time || 0;
+                    backedUp = new Set(((backup && backup.ok && backup.files) || []).map(([d, n]) => `${d}/${n}`));
+                    renderDrives();
+                    renderAll(false);
+                    if (!seen) seen = new Set(files.map(fileKey));
+                    failures = 0;
+                } catch (err) {
+                    // One dropped request on the hotspot is normal; warn after two in a row (8 s).
+                    if (++failures >= 2) $("offline").hidden = false;
+                } finally {
+                    refreshing = null;
+                }
+            })();
+            return refreshing;
         }
         // Start after the icon bundle (a deferred script) has run, so list icons are drawn from the first render.
         document.addEventListener("DOMContentLoaded", () => {
+            setTab(tab);
             refresh();
             setInterval(() => { if (!document.hidden) refresh(); }, 4000);
         });
@@ -1230,8 +2429,8 @@
         for (const d of document.querySelectorAll("dialog")) {
             d.addEventListener("click", (e) => { if (e.target === d || e.target.closest("[data-close]")) d.close(); });
         }
-        $("view-dialog").addEventListener("close", () => { $("view-img").removeAttribute("src"); });
         renderDrives();
+        renderCompose();
     </script>
 </body>
 
