@@ -4,4 +4,9 @@
 
 ## Build
 
-Run `npm ci` and `npm run build` to regenerate `assets/dashboard.bundle.js`. The bundle includes only the ECharts chart components and Lucide icons used by the dashboard; the phone serves it locally and does not need Node.js or an internet connection.
+Run `npm ci` and `npm run build` to regenerate `assets/dashboard.bundle.js` and `assets/share.bundle.js`. The bundles include only the ECharts chart components and Lucide icons each page uses; the phone serves them locally and does not need Node.js or an internet connection.
+
+## Pages
+
+- `index.html`: the server dashboard.
+- `share/index.html`: **Share**, for sending files and text between devices on the same hotspot. Files are stored on the phone (phone storage or memory card), so nothing goes over the internet. Open it from the dashboard's "Share files" button, or scan its QR code on another device.

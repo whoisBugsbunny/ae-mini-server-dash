@@ -145,8 +145,19 @@
             cursor: pointer;
         }
 
+        a.pill-share {
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        a.pill-share svg {
+            color: var(--accent);
+        }
+
         button.pill-time:hover,
-        button.pill-time:focus-visible {
+        button.pill-time:focus-visible,
+        a.pill-share:hover,
+        a.pill-share:focus-visible {
             border-color: var(--accent);
             color: var(--text);
             outline: none;
@@ -428,6 +439,42 @@
             background: var(--accent);
             border-radius: 99px;
             transition: width .4s;
+        }
+
+        /* Memory card under the phone storage in the Storage card */
+        .sd-row {
+            margin-top: 10px;
+            padding-top: 9px;
+            border-top: 1px solid var(--border);
+        }
+
+        .sd-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: .8rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .sd-head span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--sub);
+        }
+
+        .sd-head svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .sd-head b {
+            font-weight: 600;
+        }
+
+        .sd-row .bar {
+            margin: 6px 0 5px;
         }
 
         /* Usage levels (barLevel): lime < 60% < yellow < 75% < orange < 90% < red */
@@ -2131,6 +2178,7 @@
                 </div>
             </div>
             <div class="header-right">
+                <a class="pill pill-time pill-share" href="share/" title="Send files and text between your devices on the hotspot"><i data-lucide="folder-up"></i><span>Share files</span></a>
                 <button class="pill pill-time" type="button" id="time-open" title="Date and time on the phone · tap for world times" aria-haspopup="dialog"><i data-lucide="clock"></i><span id="phone-time">–</span></button>
                 <div class="pill"><span class="dot" id="status-dot"></span><span id="status-text">Connecting…</span></div>
                 <div class="profile">
@@ -2195,6 +2243,13 @@
                     <div></div>
                 </div>
                 <div class="small" id="disk-free"></div>
+                <div class="sd-row" id="sd-row" hidden>
+                    <div class="sd-head"><span><i data-lucide="sd-card"></i>Memory card</span><b id="sd-used">–</b></div>
+                    <div class="bar" id="sd-bar">
+                        <div></div>
+                    </div>
+                    <div class="small" id="sd-free"></div>
+                </div>
             </div>
             <div class="card temp-card clickable" id="temp-card" data-metric="temp" role="button" tabindex="0" aria-haspopup="dialog" title="Tap for the temperature graph">
                 <div class="label"><i data-lucide="thermometer"></i>Temperature<span class="temp-span" id="temp-span" hidden></span></div>
@@ -2431,7 +2486,7 @@
         </div>
     </dialog>
 
-    <script src="assets/dashboard.bundle.js?v=62a344fbd9"></script>
+    <script src="assets/dashboard.bundle.js?v=07d37b0fdd"></script>
     <script>
         const $ = (id) => document.getElementById(id);
         let lastStatsOk = 0;
@@ -2448,6 +2503,7 @@
             "ae-bot-scalp": ["Scalp bot", "zap"],
             "ae-bot-patterns": ["Pattern bot", "chart-candlestick"],
             "ae-market": ["Market data", "chart-candlestick"],
+            "ae-share": ["File share", "folder-up"],
             "ssh-agent": ["SSH agent", "key-round"],
         };
         const BOT_ICONS = {
@@ -2604,7 +2660,14 @@
                     .textContent = `${fmtBytes(k.total - k.free)} / ${fmtBytes(k.total)}`;
                 setBar("disk-bar", (k.total - k.free) / k.total * 100);
                 $("disk-free")
-                    .textContent = `${fmtBytes(k.free)} free`;
+                    .textContent = `${fmtBytes(k.free)} free · phone`;
+                const sd = s.sdcard;
+                $("sd-row").hidden = !sd;
+                if (sd) {
+                    $("sd-used").textContent = `${fmtBytes(sd.total - sd.free)} / ${fmtBytes(sd.total)}`;
+                    setBar("sd-bar", (sd.total - sd.free) / sd.total * 100);
+                    $("sd-free").textContent = `${fmtBytes(sd.free)} free`;
+                }
 
                 renderTemps(s.temps || {}, s.temps_24h);
 
@@ -3367,6 +3430,7 @@
                     ["Swap", m.swap_total ? `${fmtBytes(m.swap_total - m.swap_free)} / ${fmtBytes(m.swap_total)}` : ""],
                     ["Storage (Termux)", k.total ? `${fmtBytes(k.total - k.free)} / ${fmtBytes(k.total)}` : ""],
                     ["Free storage", k.free ? fmtBytes(k.free) : ""],
+                    ["Memory card", s.sdcard ? `${fmtBytes(s.sdcard.total - s.sdcard.free)} / ${fmtBytes(s.sdcard.total)} · ${fmtBytes(s.sdcard.free)} free` : "Not inserted"],
                 ]),
                 pdSection("smartphone", "Software", [
                     ["Android", d.os.android && `${d.os.android} (API ${d.os.sdk})`],
@@ -3457,6 +3521,7 @@
                 bat_pct: v(b.percentage), bat_ma: v(b.current_ma), bat_mv: v(b.voltage_mv),
                 bat_charging: b.status ? (b.status === "CHARGING" || b.status === "FULL" ? 1 : 0) : null,
                 disk_used: k.total ? k.total - k.free : null, disk_total: v(k.total),
+                sd_used: s.sdcard ? s.sdcard.total - s.sdcard.free : null, sd_total: s.sdcard ? s.sdcard.total : null,
                 cores: Array.isArray(s.cpu_cores) ? s.cpu_cores : null,
             });
             if (liveRows.length > LIVE_MAX) liveRows.shift();
@@ -3522,16 +3587,23 @@
                 title: "Storage", icon: "hard-drive",
                 tab: (r) => r.disk_total ? pctTxt(r.disk_used / r.disk_total * 100) : "",
                 now: (r) => r.disk_total ? `${fmtBytes(r.disk_used)} / ${fmtBytes(r.disk_total)}` : "–",
-                sub: (r) => r.disk_total ? `${fmtBytes(r.disk_total - r.disk_used)} free` : "",
-                series: [{ key: "disk_used", name: "Used", color: "--accent", area: true }],
+                sub: (r) => (r.disk_total ? `${fmtBytes(r.disk_total - r.disk_used)} free` : "") +
+                    (r.sd_total ? ` · memory card ${fmtBytes(r.sd_used)} / ${fmtBytes(r.sd_total)}` : ""),
+                series: [
+                    { key: "disk_used", name: "Phone used", color: "--accent", area: true },
+                    { key: "sd_used", name: "Memory card used", color: "--slow" },
+                ],
                 axes: () => [{ format: (v) => fmtBytes(v) }],
                 stats: (rows) => {
-                    const d = rangeStats(rows, "disk_used");
-                    const grow = d ? d.last - d.first : null;
-                    return [["Start of range", d ? fmtBytes(d.first) : "–"], ["Now", d ? fmtBytes(d.last) : "–"],
-                        ["Change", grow == null ? "–" : `${grow >= 0 ? "+" : "−"}${fmtBytes(Math.abs(grow))}`]];
+                    const d = rangeStats(rows, "disk_used"), c = rangeStats(rows, "sd_used");
+                    const change = (x) => x == null ? "–" : `${x.last - x.first >= 0 ? "+" : "−"}${fmtBytes(Math.abs(x.last - x.first))}`;
+                    const last = rows.length ? rows[rows.length - 1] : {};
+                    return [["Phone now", d ? fmtBytes(d.last) : "–"], ["Phone change", change(d)],
+                        ["Card now", c ? fmtBytes(c.last) : "–"], ["Card change", change(c)],
+                        ["Card free", last.sd_total ? fmtBytes(last.sd_total - last.sd_used) : "–"]];
                 },
-                note: "The phone storage Termux uses. Bot prices, candles and logs grow it slowly; old readings are trimmed automatically.",
+                note: "Phone = the internal storage Termux uses (bot prices, candles and logs grow it slowly; old readings are trimmed). " +
+                    "Memory card = the SD card (your music, plus anything shared to it from the Share page). Card history starts from this update.",
             },
             temp: {
                 title: "Temperature", icon: "thermometer",

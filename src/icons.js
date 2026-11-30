@@ -1,15 +1,16 @@
 // Lucide icons used by the dashboard. Only the icons imported here end up in the bundle.
 import {
     Activity, ArrowDownUp, ArrowLeftRight, Battery, BatteryCharging, BatteryLow, BatteryWarning, BookOpen, Bot, Box,
-    Camera, ChartCandlestick, ChartColumn, ChartLine, CircleDot, Clock, Code, Coins, Cpu, Crosshair, Database, ExternalLink, EyeOff, Globe, HardDrive, HeartPulse,
+    Camera, ChartCandlestick, ChartColumn, ChartLine, CircleDot, Clock, Code, Coins, Cpu, Crosshair, Database, ExternalLink, EyeOff, FolderUp, Globe, HardDrive, HeartPulse,
     KeyRound, Layers, MemoryStick, QrCode, Server, ServerCog, Moon, ShieldAlert, ShieldCheck, Smartphone, SquareTerminal, Sun, Thermometer, TrendingDown, TrendingUp,
     TriangleAlert, Wallet, Waves, Wifi, WifiOff, X, Zap, createElement, createIcons,
 } from "lucide";
+import { SdCard } from "./sd-card-icon.js";
 
 const ICONS = {
     Activity, ArrowDownUp, ArrowLeftRight, Battery, BatteryCharging, BatteryLow, BatteryWarning, BookOpen, Bot, Box,
-    Camera, ChartCandlestick, ChartColumn, ChartLine, CircleDot, Clock, Code, Coins, Cpu, Crosshair, Database, ExternalLink, EyeOff, Globe, HardDrive, HeartPulse,
-    KeyRound, Layers, MemoryStick, QrCode, Server, ServerCog, Moon, ShieldAlert, ShieldCheck, Smartphone, SquareTerminal, Sun, Thermometer, TrendingDown, TrendingUp,
+    Camera, ChartCandlestick, ChartColumn, ChartLine, CircleDot, Clock, Code, Coins, Cpu, Crosshair, Database, ExternalLink, EyeOff, FolderUp, Globe, HardDrive, HeartPulse,
+    KeyRound, Layers, MemoryStick, QrCode, SdCard, Server, ServerCog, Moon, ShieldAlert, ShieldCheck, Smartphone, SquareTerminal, Sun, Thermometer, TrendingDown, TrendingUp,
     TriangleAlert, Wallet, Waves, Wifi, WifiOff, X, Zap,
 };
 
