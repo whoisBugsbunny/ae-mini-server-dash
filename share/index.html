@@ -6,6 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Share · ae-mini-server</title>
     <link rel="icon" type="image/png" href="../assets/redmi-6-pro.png">
+    <script>
+        // ?embed=1: shown inside another dashboard (the Redmi 4's Share page). No back link or title, and its colours.
+        if (/[?&]embed=1(&|$)/.test(location.search)) document.documentElement.classList.add("embed");
+    </script>
     <style>
         :root {
             color-scheme: dark;
@@ -24,6 +28,11 @@
 
         * {
             box-sizing: border-box;
+        }
+
+        /* The hidden attribute must win over display rules like .offline's flex */
+        [hidden] {
+            display: none !important;
         }
 
         body {
@@ -653,6 +662,81 @@
             gap: 8px;
             padding: 10px 12px;
             border-top: 1px solid var(--border);
+        }
+
+        /* ---- embedded in the Redmi 4 dashboard: its warm light/dark palette, no page chrome ---- */
+        html.embed {
+            color-scheme: light;
+            --bg: #f4f1ea;
+            --card: #fffdf8;
+            --inset: #f4f1ea;
+            --text: #1d1b18;
+            --sub: #77716a;
+            --border: #e4dfd4;
+            --accent: #d9622b;
+            --good: #2f8f5b;
+            --bad: #c8352e;
+            --warn: #c98a12;
+            --track: #ece7dc;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            html.embed {
+                color-scheme: dark;
+                --bg: #151412;
+                --card: #1e1c19;
+                --inset: #151412;
+                --text: #f1ece3;
+                --sub: #9a9389;
+                --border: #2e2b26;
+                --track: #2c2924;
+            }
+        }
+
+        html.embed body {
+            min-height: 0;
+            background: var(--bg);
+            font: 13px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        }
+
+        html.embed .wrap {
+            max-width: none;
+            padding: 2px 2px 24px;
+        }
+
+        html.embed .back,
+        html.embed h1 {
+            display: none;
+        }
+
+        html.embed header {
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+        }
+
+        html.embed .lede {
+            margin: 0;
+        }
+
+        html.embed .card {
+            border-radius: 10px;
+        }
+
+        html.embed .zone {
+            border-color: color-mix(in srgb, var(--sub) 45%, transparent);
+        }
+
+        html.embed .btn.primary {
+            color: #fff;
+        }
+
+        html.embed .toast {
+            background: var(--card);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, .18);
+        }
+
+        html.embed h2 {
+            margin-top: 22px;
         }
 
         @media (max-width: 760px) {
