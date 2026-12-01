@@ -493,6 +493,10 @@
             max-height: 90px;
         }
 
+        .up.failed {
+            max-height: 160px;  /* room for a two- or three-line error */
+        }
+
         .up:first-child {
             border-top: 0;
         }
@@ -1863,6 +1867,26 @@
                 renderUploads();
             } else if (item.xhr) {
                 item.xhr.abort();
+            } else {
+                item.cancelled = true;  // still reading the file into memory; next() checks this before sending
+            }
+        }
+
+        // Android hands the page a reference to the file, and the app that owns it (bank app, Drive, "Recent")
+        // supplies the bytes. Some of those report a wrong size or refuse mid-read, so Chrome kills the upload
+        // with a bare network error. Reading small files into memory first sends what was actually read, and
+        // turns a read failure into a clear message instead of "connection lost".
+        const PRELOAD_MAX = 64 * 1024 * 1024;
+        const READ_FAILED = "Couldn't read this file. Save it to Downloads (Files app) and pick it from there.";
+
+        // Resolves to { body, preloaded }. Big files, and files the preload can't read, go as the
+        // picker's own File: a desktop browser can often still send a file it refused to preload.
+        async function uploadBody(file) {
+            if (file.size > PRELOAD_MAX) return { body: file, preloaded: false };
+            try {
+                return { body: new Blob([await file.arrayBuffer()], { type: file.type }), preloaded: true };
+            } catch (e) {
+                return { body: file, preloaded: false, readError: true };
             }
         }
 
@@ -1882,6 +1906,23 @@
             uploading = item;
             item.state = "sending";
             renderUploads();
+            const done = async (state, text) => {
+                uploading = null;
+                finish(item, state, text);
+                if (state === "done") {
+                    const key = `${item.result.drive}/${item.result.name}`;
+                    arrived.set(key, Date.now());
+                    setTimeout(() => arrived.delete(key), 3000);
+                    await refresh();
+                    // The file is now in Shared files (highlighted): let the upload row slide away into it.
+                    if (item.target === "files") setTimeout(() => removeUpRow(item), 700);
+                }
+                next();
+            };
+            uploadBody(item.file).then((up) => item.cancelled ? done("failed", "Cancelled") : send(item, up, done));
+        }
+
+        function send(item, { body, preloaded, readError }, done) {
             const xhr = new XMLHttpRequest();
             item.xhr = xhr;
             const started = performance.now();
@@ -1898,19 +1939,6 @@
                 item.meta.textContent = `${fmtBytes(e.loaded)} of ${fmtBytes(e.total)} · ${fmtBytes(rate)}/s` +
                     (secs > 1.5 && rate > 0 && e.loaded < e.total ? ` · ${fmtDuration((e.total - e.loaded) / rate)} left` : "");
             };
-            const done = async (state, text) => {
-                uploading = null;
-                finish(item, state, text);
-                if (state === "done") {
-                    const key = `${item.result.drive}/${item.result.name}`;
-                    arrived.set(key, Date.now());
-                    setTimeout(() => arrived.delete(key), 3000);
-                    await refresh();
-                    // The file is now in Shared files (highlighted): let the upload row slide away into it.
-                    if (item.target === "files") setTimeout(() => removeUpRow(item), 700);
-                }
-                next();
-            };
             xhr.onload = () => {
                 let data = {};
                 try { data = JSON.parse(xhr.responseText); } catch (e) { /* not JSON */ }
@@ -1923,9 +1951,12 @@
                     done("failed", data.error || `Failed (HTTP ${xhr.status})`);
                 }
             };
-            xhr.onerror = () => done("failed", "Connection lost. Is this device still on the hotspot?");
+            // A preloaded body can't fail to read, so an error then really is the network.
+            xhr.onerror = () => done("failed", readError ? READ_FAILED
+                : preloaded ? "Connection lost. Is this device still on the hotspot?"
+                : "Connection lost, or the file couldn't be read. Check the hotspot, or save the file to Downloads and retry.");
             xhr.onabort = () => done("failed", "Cancelled");
-            xhr.send(item.file);
+            xhr.send(body);
         }
 
         const pick = $("pick");
